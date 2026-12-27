@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c6216vd738x4n"]
+
+[ext_resource type="PackedScene" uid="uid://dov0kcr8xbu5f" path="res://player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://h40raisbuor1" path="res://game.gd" id="1_e2o6t"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_e2o6t"]
+font_size = 24
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="game" type="Node2D" unique_id=1256517830]
+script = ExtResource("1_e2o6t")
+
+[node name="player" parent="." unique_id=1607279140 instance=ExtResource("1_80nbo")]
+
+[node name="get" type="HTTPRequest" parent="." unique_id=521242296]
+
+[node name="post" type="HTTPRequest" parent="." unique_id=1659027607]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1942238433]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1384378372]
+offset_right = 1152.0
+offset_bottom = 128.0
+text = "Loading notes"
+label_settings = SubResource("LabelSettings_e2o6t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="request_completed" from="get" to="." method="_on_get_request_completed"]

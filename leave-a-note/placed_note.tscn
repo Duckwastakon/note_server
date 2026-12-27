@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ytqwafys1ucg"]
+
+[ext_resource type="Script" uid="uid://cdyh6qcu61aib" path="res://placed_note.gd" id="1_g1i55"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v6tb6"]
+font_size = 8
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6tb6"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g1i55"]
+size = Vector2(21.333334, 21.333334)
+
+[node name="placed_note" type="Area2D" unique_id=1335561409]
+script = ExtResource("1_g1i55")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1725404946]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.8187488, 0.6937723, 0.46910793, 1)
+
+[node name="Label" type="Label" parent="." unique_id=105154535]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 15.0
+text = "Text"
+label_settings = SubResource("LabelSettings_v6tb6")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=838893438]
+shape = SubResource("RectangleShape2D_v6tb6")
+
+[node name="dont_place_note" type="Area2D" parent="." unique_id=781569046]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dont_place_note" unique_id=930365627]
+position = Vector2(1.4305115e-06, -1.4305115e-06)
+scale = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_g1i55")
