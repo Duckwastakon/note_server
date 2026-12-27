@@ -8,6 +8,12 @@ const Port = process.env.PORT || 3000;
 
 app.use(express.json({limit: "10kb"}));
 
+app.use(function(req, res, next) {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+  next();
+});
+
 const sequelize = new Sequelize(process.env.URL, {
     dialect: "postgres",
     dialectOptions: {
